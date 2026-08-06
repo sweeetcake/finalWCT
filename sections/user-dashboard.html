@@ -1,0 +1,70 @@
+<!-- Welcome -->
+<div class="dash-header-welcome">
+    <h1 id="welcomeUserText">Welcome back! 💕</h1>
+    <p>Treat yourself to something sweet today!</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card pink-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="shopping-bag"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="profileHeaderBookings">0</span>
+            <span class="stat-label">Total Orders</span>
+        </div>
+    </div>
+    <div class="stat-card orange-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="clock"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="userPendingOrdersCount">0</span>
+            <span class="stat-label">Pending Orders</span>
+        </div>
+    </div>
+    <div class="stat-card purple-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="heart"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="userFavCakesCount">0</span>
+            <span class="stat-label">Favorite Cakes</span>
+        </div>
+    </div>
+    <div class="stat-card green-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="award"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="userPointsVal">0</span>
+            <span class="stat-label">Reward Points</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Layout splits -->
+<div class="dashboard-grid-user">
+    <!-- Recent Orders List -->
+    <div class="dash-card">
+        <div class="card-header-flex">
+            <h3 class="card-title">Recent Orders</h3>
+            <button class="card-action-btn" onclick="switchTab('user', 'orders')">View All</button>
+        </div>
+        <div class="orders-list-flex" id="userDashboardRecentOrders">
+            <div style="text-align: center; padding: 2rem; color: var(--dash-text-sub); width: 100%;">No orders found. Place your first order today!</div>
+        </div>
+    </div>
+
+    <!-- Favorite Cakes Card -->
+    <div class="dash-card">
+        <div class="card-header-flex">
+            <h3 class="card-title">Favorite Cakes</h3>
+            <button class="card-action-btn" onclick="switchTab('user', 'favorites')">View All</button>
+        </div>
+        <div class="fav-cakes-grid" id="userDashboardFavCakes">
+            <div style="text-align: center; padding: 2rem; color: var(--dash-text-sub); width: 100%;">No favorite cakes yet. Browse our selection and add your favorites!</div>
+        </div>
+    </div>
+</div>

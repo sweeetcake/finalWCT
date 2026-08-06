@@ -1,0 +1,54 @@
+<div class="dash-header-welcome">
+    <h1>Sales & User Management</h1>
+    <p>View detailed sales overview and manage user login credentials/roles.</p>
+</div>
+
+<div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+    <!-- Sales Reports Info -->
+    <div class="dash-card">
+        <div class="card-header-flex">
+            <h3 class="card-title">Earnings Breakdown</h3>
+        </div>
+        <div style="padding: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Gross Revenue</span>
+                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">$0.00</h2>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+            </div>
+            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Avg. Order Value</span>
+                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">$0.00</h2>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+            </div>
+            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Cakes Sold</span>
+                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">0 Cakes</h2>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Table -->
+    <div class="dash-card" style="margin-top: 1.5rem;">
+        <div class="card-header-flex">
+            <h3 class="card-title">User Accounts</h3>
+            <button class="btn btn-primary add-crud-btn" data-entity="users">
+                <i data-lucide="plus"></i> Add New User
+            </button>
+        </div>
+
+        <div class="table-responsive" style="margin-top: 1.5rem;">
+            <div class="admin-table">
+                <div class="admin-table-header">
+                    <div class="admin-cell">Username</div>
+                    <div class="admin-cell">Email Address</div>
+                    <div class="admin-cell">System Role</div>
+                    <div class="admin-cell actions-cell">Actions</div>
+                </div>
+                <div id="adminUsersList">
+                    <!-- Dynamically populated from app.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

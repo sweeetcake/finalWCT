@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sweetcake</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-accent">sweet</span>cake
+        </div>
+        <nav class="nav-desktop">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="about.html" class="nav-link">About us</a>
+            <a href="location.html" class="nav-link">Location & hours</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <a href="account.html" class="account-trigger" aria-label="Account">
+                <i data-lucide="user"></i>
+                <span>Account</span>
+            </a>
+            <button class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Header spacing -->
+    <div style="height: 5.5rem;"></div>
+
+    <!-- Contact & Consultation Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info-panel">
+                <div>
+                    <div class="hero-badge"
+                        style="background-color: rgba(250, 245, 240, 0.1); color: var(--color-accent);">Consultation
+                    </div>
+                    <h1 class="section-title" style="color: var(--text-light); font-size: 2.8rem; margin-top: 1rem;">
+                        Let's Align on Design</h1>
+                    <p class="section-subtitle" style="color: rgba(250, 245, 240, 0.7); margin-bottom: 2.5rem;">We would
+                        love to make your next celebration unforgettable.</p>
+                </div>
+
+                <div class="info-details">
+                    <div class="info-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>Phnom Penh</span>
+                    </div>
+                    <div class="info-item">
+                        <i data-lucide="phone"></i>
+                        <span>+1 (555) 234-5678</span>
+                    </div>
+                    <div class="info-item">
+                        <i data-lucide="mail"></i>
+                        <span>hello@sweetcake.com</span>
+                    </div>
+                </div>
+
+                <div class="opening-hours">
+                    <h4>Studio Hours</h4>
+                    <p style="margin-bottom: 0.4rem;">Tuesday - Saturday: 09:00 AM - 07:00 PM</p>
+                    <p style="margin-bottom: 0.4rem;">Sunday: 10:00 AM - 04:00 PM</p>
+                    <p>Monday: Closed</p>
+                </div>
+            </div>
+            <div class="contact-form-panel">
+                <form id="consultationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Your Name</label>
+                            <input type="text" id="clientName" placeholder="" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="clientEmail">Email Address</label>
+                            <input type="email" id="clientEmail" placeholder="" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="inquiryType">What are you celebrating?</label>
+                        <select id="inquiryType">
+                            <option value="wedding">Wedding Ceremony</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="other">Other Occasion</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientMessage">Tell us about your dream design</label>
+                        <textarea id="clientMessage" rows="4"
+                            placeholder="Enter themes, dietary requirements, or ideas..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Submit Consultation Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col footer-brand">
+                <div class="logo">
+                    <span class="logo-accent"
+                        style="font-style: italic; font-family: var(--font-heading); font-weight: 400; color: #D81B60;">Sweet</span>Cake
+                </div>
+                <p class="footer-desc">SweetCake brings joy to every celebration with freshly baked cakes, modern designs, and a touch of love.</p>
+
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html" class="footer-link-item"><i data-lucide="chevron-right"></i> New</a>
+                    </li>
+                    <li><a href="about.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Why Us</a>
+                    </li>
+                    <li><a href="contact.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Contact
+                            Us</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignIn</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignUp</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Information</h4>
+                <ul class="footer-info-list">
+                    <li class="info-list-item">
+                        <i data-lucide="mail"></i>
+                        <span>hello@example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="globe"></i>
+                        <span>example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="phone"></i>
+                        <span>+01 023-456-456</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>Phnom Penh</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sweetcake. All rights reserved.</p>
+            <p>Handcrafted with love.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Shopping Bag</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <div class="empty-cart-message">
+                    <i data-lucide="shopping-bag" class="empty-icon"></i>
+                    <p>Your bag is empty.</p>
+                    <a href="services.html" class="btn btn-secondary btn-sm">Shop Collection</a>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-totals">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="cartToast">
+        <span class="toast-message">Added to your bag!</span>
+    </div>
+
+    <!-- Floating Navigation for Mobile -->
+    <div class="floating-nav">
+        <a href="index.html" class="float-nav-link" aria-label="Home"><i data-lucide="home"></i></a>
+        <a href="services.html" class="float-nav-link" aria-label="Services"><i data-lucide="grid"></i></a>
+        <a href="about.html" class="float-nav-link" aria-label="About us"><i data-lucide="users"></i></a>
+        <a href="location.html" class="float-nav-link" aria-label="Hours"><i data-lucide="clock"></i></a>
+        <button class="float-nav-link float-cart-trigger" id="floatCartTrigger" aria-label="Cart">
+            <i data-lucide="shopping-bag"></i>
+            <span class="cart-badge-float" id="floatCartBadge">0</span>
+        </button>
+        <a href="account.html" class="float-nav-link" aria-label="Account"><i data-lucide="user"></i></a>
+    </div>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-db.js"></script>
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

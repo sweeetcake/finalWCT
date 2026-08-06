@@ -1,0 +1,76 @@
+<!-- Welcome -->
+<div class="dash-header-welcome">
+    <h1>Dashboard</h1>
+    <p>Welcome back, Admin!</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card pink-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="cookie"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="adminActiveCakes">0</span>
+            <span class="stat-label">All cakes</span>
+        </div>
+    </div>
+    <div class="stat-card orange-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="shopping-bag"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="adminTotalOrders">0</span>
+            <span class="stat-label">This month</span>
+        </div>
+    </div>
+    <div class="stat-card purple-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="users"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="adminTotalCustomers">0</span>
+            <span class="stat-label">All time</span>
+        </div>
+    </div>
+    <div class="stat-card green-theme">
+        <div class="stat-icon-box">
+            <i data-lucide="dollar-sign"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-value" id="adminTotalSales">$0.00</span>
+            <span class="stat-label">This month</span>
+        </div>
+    </div>
+</div>
+
+<!-- Graphs & Tables Grid -->
+<div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+    <!-- Recent Orders Table -->
+    <div class="dash-card">
+        <div class="card-header-flex">
+            <h3 class="card-title">Recent Orders</h3>
+            <button class="card-action-btn" onclick="switchTab('admin', 'orders')">View All</button>
+        </div>
+        <div class="table-responsive">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Cake</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="adminRecentOrdersTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem; color: var(--dash-text-sub);">No
+                            orders found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

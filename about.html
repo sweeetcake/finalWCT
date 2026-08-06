@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Sweetcake</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-accent">sweet</span>cake
+        </div>
+        <nav class="nav-desktop">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="about.html" class="nav-link active">About us</a>
+            <a href="location.html" class="nav-link">Location & hours</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <a href="account.html" class="account-trigger" aria-label="Account">
+                <i data-lucide="user"></i>
+                <span>Account</span>
+            </a>
+            <button class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Header spacing -->
+    <div style="height: 5.5rem;"></div>
+
+    <!-- About Story Section -->
+    <section class="customizer" id="about-story" style="background-color: var(--bg-secondary); padding: 6rem 6%;">
+        <div class="customizer-container">
+            <div class="customizer-visual" style="height: 480px;">
+                <div class="dynamic-cake-visual">
+                    <img src="images/7.jpg" alt="Our Sweetcake Baker">
+                </div>
+            </div>
+            <div>
+                <div class="hero-badge">Our Story</div>
+                <h1 class="section-title" style="font-size: 3rem; margin-bottom: 1.5rem;">Born from a Passion for Sweet
+                    Artistry</h1>
+                <p class="section-subtitle" style="text-align: left; max-width: 100%; margin-bottom: 1.5rem;">
+                    Sweetcake was founded with a single mission: to transform the traditional cake into an exquisite
+                    center of celebration. Every cake is custom-crafted to blend contemporary design with unforgettable
+                    flavour.
+                </p>
+                <p class="section-subtitle"
+                    style="text-align: left; max-width: 100%; margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.7;">
+                    Our bakers utilize organic extracts, pasture-raised eggs, and farm-fresh butter. We avoid artificial
+                    flavors or stabilizers, making sure that your cake tastes as natural and luxurious as it looks.
+                </p>
+                <div class="hero-stats" style="margin-top: 2rem;">
+                    <div class="stat-item">
+                        <span class="stat-num">12+</span>
+                        <span class="stat-lbl">Years Baking</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">50k+</span>
+                        <span class="stat-lbl">Cakes Served</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews" style="background-color: var(--bg-primary);">
+        <div class="section-header">
+            <div class="hero-badge">Client Testimonials</div>
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-subtitle">Real reviews from our lovely cake enthusiasts</p>
+        </div>
+        <div class="reviews-container">
+            <div class="review-card" style="background-color: var(--bg-secondary);">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"The Raspberry Chocolate Ganache was the centerpiece of our wedding. Absolute
+                    perfection in terms of texture and not overly sweet!"</p>
+                <div class="review-author">
+                    <span class="author-name">Clara Oswald</span>
+                    <span class="author-title">Bride</span>
+                </div>
+            </div>
+            <div class="review-card" style="background-color: var(--bg-secondary);">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"Design-wise, it's a masterpiece. Taste-wise, it blew everyone away. The Matcha
+                    Pistachio cake is out of this world!"</p>
+                <div class="review-author">
+                    <span class="author-name">Sebastian V.</span>
+                    <span class="author-title">Creative Director</span>
+                </div>
+            </div>
+            <div class="review-card" style="background-color: var(--bg-secondary);">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"Ordering was extremely simple. The custom design tool was fun to use, and
+                    delivery was prompt and careful."</p>
+                <div class="review-author">
+                    <span class="author-name">Elena Rostova</span>
+                    <span class="author-title">Event Planner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col footer-brand">
+                <div class="logo">
+                    <span class="logo-accent"
+                        style="font-style: italic; font-family: var(--font-heading); font-weight: 400; color: #D81B60;">Sweet</span>Cake
+                </div>
+                <p class="footer-desc">SweetCake brings joy to every celebration with freshly baked cakes, modern designs, and a touch of love.</p>
+
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html" class="footer-link-item"><i data-lucide="chevron-right"></i> New</a>
+                    </li>
+                    <li><a href="about.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Why Us</a>
+                    </li>
+                    <li><a href="contact.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Contact
+                            Us</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignIn</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignUp</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Information</h4>
+                <ul class="footer-info-list">
+                    <li class="info-list-item">
+                        <i data-lucide="mail"></i>
+                        <span>hello@example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="globe"></i>
+                        <span>example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="phone"></i>
+                        <span>+01 023-456-456</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>Phnom Penh</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sweetcake. All rights reserved.</p>
+            <p>Handcrafted with love.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Shopping Bag</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <div class="empty-cart-message">
+                    <i data-lucide="shopping-bag" class="empty-icon"></i>
+                    <p>Your bag is empty.</p>
+                    <a href="services.html" class="btn btn-secondary btn-sm">Shop Collection</a>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-totals">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="cartToast">
+        <span class="toast-message">Added to your bag!</span>
+    </div>
+
+    <!-- Floating Navigation for Mobile -->
+    <div class="floating-nav">
+        <a href="index.html" class="float-nav-link" aria-label="Home"><i data-lucide="home"></i></a>
+        <a href="services.html" class="float-nav-link" aria-label="Services"><i data-lucide="grid"></i></a>
+        <a href="about.html" class="float-nav-link active" aria-label="About us"><i data-lucide="users"></i></a>
+        <a href="location.html" class="float-nav-link" aria-label="Hours"><i data-lucide="clock"></i></a>
+        <button class="float-nav-link float-cart-trigger" id="floatCartTrigger" aria-label="Cart">
+            <i data-lucide="shopping-bag"></i>
+            <span class="cart-badge-float" id="floatCartBadge">0</span>
+        </button>
+        <a href="account.html" class="float-nav-link" aria-label="Account"><i data-lucide="user"></i></a>
+    </div>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-db.js"></script>
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

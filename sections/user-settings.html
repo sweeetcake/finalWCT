@@ -1,0 +1,30 @@
+<div class="dash-header-welcome">
+    <h1>Settings</h1>
+    <p>Configure notifications, visual appearance preferences, and system alerts.</p>
+</div>
+
+<div class="dashboard-grid-user" style="grid-template-columns: 1fr;">
+    <div class="dash-card">
+        <h3 class="card-title" style="margin-bottom: 1.5rem;">Visual & System Settings</h3>
+        
+        <form id="userSettingsForm" onsubmit="event.preventDefault(); showToast('Settings saved.');">
+            <div class="form-group" style="flex-direction: row; gap: 0.5rem; align-items: center; margin-bottom: 1rem;">
+                <input type="checkbox" id="userReceivePromo" checked>
+                <label for="userReceivePromo">Receive promotional cake offers & discounts via email</label>
+            </div>
+            
+            <div class="form-group" style="flex-direction: row; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;">
+                <input type="checkbox" id="userOrderUpdates" checked>
+                <label for="userOrderUpdates">SMS notifications for order status progression updates</label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+        </form>
+    </div>
+
+    <div class="dash-card" style="margin-top: 1.5rem; border: 1px solid rgba(220, 53, 69, 0.2);">
+        <h3 class="card-title" style="margin-bottom: 1.5rem; color: #dc3545;">Danger Zone</h3>
+        <p style="color: var(--dash-text-sub); font-size: 0.9rem; margin-bottom: 1.5rem;">Permanently delete your account and all associated data. This action is irreversible.</p>
+        <button type="button" class="btn" style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="deleteCurrentUserAccount()">Delete Account</button>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="dash-header-welcome">
+    <h1>Cakes Inventory</h1>
+    <p>Manage sweet products, descriptions, prices and catalog availability.</p>
+</div>
+
+<div class="dash-card">
+    <div class="card-header-flex">
+        <h3 class="card-title">Cakes List</h3>
+        <button class="btn btn-primary add-crud-btn" data-entity="cakes">
+            <i data-lucide="plus"></i> Add New Cake
+        </button>
+    </div>
+    
+    <div class="table-responsive" style="margin-top: 1.5rem;">
+        <div class="admin-table">
+            <div class="admin-table-header">
+                <div class="admin-cell">Image</div>
+                <div class="admin-cell">Name</div>
+                <div class="admin-cell">Category</div>
+                <div class="admin-cell">Price</div>
+                <div class="admin-cell">Available</div>
+                <div class="admin-cell actions-cell">Actions</div>
+            </div>
+            <div id="adminCakesList">
+                <!-- Dynamically populated from app.js -->
+            </div>
+        </div>
+    </div>
+</div>

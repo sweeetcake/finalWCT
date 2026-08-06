@@ -1,0 +1,36 @@
+<div class="dash-header-welcome">
+    <h1>My Orders</h1>
+    <p>View your booking history, track order status, or reserve a new customized cake delivery.</p>
+</div>
+
+<div class="dashboard-grid-user" style="grid-template-columns: 1.2fr 1fr; gap: 1.5rem;">
+    <!-- Booking History List -->
+    <div class="dash-card">
+        <h3 class="card-title" style="margin-bottom: 1rem;">Order & Appointment History</h3>
+        <div class="orders-list-flex" id="userOrdersList">
+            <!-- Dynamically populated from app.js -->
+        </div>
+    </div>
+
+    <!-- Booking Form Card -->
+    <div class="dash-card">
+        <h3 class="card-title" style="margin-bottom: 1.5rem;">Book Cake Appointment</h3>
+        <form id="userBookingForm">
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label>Select Cake / Service</label>
+                <select id="bookingCakeSelect" class="form-control" style="width: 100%;" required>
+                    <!-- Dynamically populated -->
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label>Desired Delivery/Pickup Date</label>
+                <input type="date" id="bookingDateInput" class="form-control" style="width: 100%;" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label>Special Instructions / Notes</label>
+                <textarea id="bookingNotesInput" class="form-control" style="width: 100%; height: 80px;" placeholder="Eggless, write 'Happy Birthday Sokun', extra strawberries..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Book Now</button>
+        </form>
+    </div>
+</div>

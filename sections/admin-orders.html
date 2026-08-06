@@ -1,0 +1,30 @@
+<div class="dash-header-welcome">
+    <h1>Manage Orders</h1>
+    <p>View client bookings, total billings, track status and update order progression.</p>
+</div>
+
+<div class="dash-card">
+    <div class="card-header-flex">
+        <h3 class="card-title">Bookings & Orders List</h3>
+        <button class="btn btn-primary add-crud-btn" data-entity="bookings">
+            <i data-lucide="plus"></i> Add New Booking
+        </button>
+    </div>
+
+    <div class="table-responsive" style="margin-top: 1.5rem;">
+        <div class="admin-table">
+            <div class="admin-table-header">
+                <div class="admin-cell">Order ID</div>
+                <div class="admin-cell">Customer</div>
+                <div class="admin-cell items-cell">Cake</div>
+                <div class="admin-cell">Date</div>
+                <div class="admin-cell">Price</div>
+                <div class="admin-cell">Status</div>
+                <div class="admin-cell actions-cell" style="flex: 1.2;">Actions</div>
+            </div>
+            <div id="adminBookingsList">
+                <!-- Dynamically populated from app.js -->
+            </div>
+        </div>
+    </div>
+</div>

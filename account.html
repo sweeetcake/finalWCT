@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - SweetCake</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-db.js"></script>
+</head>
+
+<body class="dash-body">
+
+    <!-- 1. LOGIN / AUTHENTICATION VIEW -->
+    <div id="authView" class="auth-container">
+        <div class="auth-card">
+            <h1 class="auth-logo"><span>sweet</span>cake</h1>
+            <p class="auth-subtitle">Sign in to access your dashboard</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="auth-group">
+                    <label class="auth-label">Email Address</label>
+                    <div class="auth-input-wrapper">
+                        <i data-lucide="mail"></i>
+                        <input type="email" id="loginEmail" class="auth-input" placeholder="admin@gmail.com" required>
+                    </div>
+                </div>
+                <div class="auth-group">
+                    <label class="auth-label">Password</label>
+                    <div class="auth-input-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="auth-btn">Log In</button>
+            </form>
+            <div class="auth-divider">or</div>
+            <button class="btn-google" onclick="handleGoogleLogin()">
+                <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285F4" />
+                    <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34A853" />
+                    <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                        fill="#EA4335" />
+                </svg>
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN DASHBOARD VIEW -->
+    <div id="adminView" class="dashboard-wrapper" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar" id="adminSidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="cake"></i>
+                <span>SweetCake</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link active" onclick="switchTab('admin', 'dashboard')"><i
+                            data-lucide="layout-dashboard"></i>Dashboard</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('admin', 'cakes')"><i data-lucide="cookie"></i>Cakes</a>
+                </li>
+                <li><a class="sidebar-link" onclick="switchTab('admin', 'orders')"><i
+                            data-lucide="shopping-cart"></i>Orders</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('admin', 'customers')"><i
+                            data-lucide="users"></i>Customers</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('admin', 'sales')"><i data-lucide="trending-up"></i>Sales
+                        Summary</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('admin', 'settings')"><i
+                            data-lucide="settings"></i>Settings</a></li>
+                <li class="sidebar-footer"><a class="sidebar-link" onclick="handleLogout()"><i
+                            data-lucide="log-out"></i>Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dash-main">
+            <!-- Topbar -->
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar('admin')">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-bell">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge"></span>
+                    </div>
+                    <button class="user-profile-btn">
+
+
+                        <div class="profile-info">
+                            <span class="profile-name" id="adminProfileName">Admin</span>
+                            <span class="profile-role">Administrator</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="dash-content" id="adminMainContent">
+                <!-- Welcome -->
+                <div class="dash-header-welcome">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin! </p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card pink-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="cookie"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">25</span>
+                            <span class="stat-label">All cakes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card orange-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">156</span>
+                            <span class="stat-label">This month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card purple-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">89</span>
+                            <span class="stat-label">All time</span>
+                        </div>
+                    </div>
+                    <div class="stat-card green-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="dollar-sign"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">$4,560</span>
+                            <span class="stat-label">This month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphs & Tables Grid -->
+                <div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+
+                    <!-- Recent Orders Table -->
+                    <div class="dash-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title">Recent Orders</h3>
+                            <button class="card-action-btn">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Cake</th>
+                                        <th>Price</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="table-order-id">#1025</td>
+                                        <td>Sokun Thy</td>
+                                        <td>Chocolate Cake</td>
+                                        <td>$25</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="table-order-id">#1024</td>
+                                        <td>Dara Kim</td>
+                                        <td>Strawberry Cake</td>
+                                        <td>$30</td>
+                                        <td><span class="status-badge preparing">Preparing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="table-order-id">#1023</td>
+                                        <td>Vutha Chhang</td>
+                                        <td>Red Velvet Cake</td>
+                                        <td>$28</td>
+                                        <td><span class="status-badge delivered">Delivered</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="table-order-id">#1022</td>
+                                        <td>Bopha Lim</td>
+                                        <td>Cheese Cake</td>
+                                        <td>$22</td>
+                                        <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 3. USER/CUSTOMER DASHBOARD VIEW -->
+    <div id="userView" class="dashboard-wrapper" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar" id="userSidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="cake"></i>
+                <span>SweetCake</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="sidebar-link active" onclick="switchTab('user', 'dashboard')"><i
+                            data-lucide="layout-dashboard"></i>Dashboard</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('user', 'orders')"><i data-lucide="shopping-bag"></i>My
+                        Orders</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('user', 'favorites')"><i data-lucide="heart"></i>Favorite
+                        Cakes</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('user', 'profile')"><i data-lucide="user"></i>My
+                        Profile</a></li>
+                <li><a class="sidebar-link" onclick="switchTab('user', 'settings')"><i
+                            data-lucide="settings"></i>Settings</a></li>
+                <li class="sidebar-footer"><a class="sidebar-link" onclick="handleLogout()"><i
+                            data-lucide="log-out"></i>Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dash-main">
+            <!-- Topbar -->
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar('user')">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="topbar-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search cakes...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-bell">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge"></span>
+                    </div>
+                    <button class="user-profile-btn">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100"
+                            alt="Customer Avatar" class="profile-avatar" id="userProfileAvatar">
+                        <div class="profile-info">
+                            <span class="profile-name" id="userProfileName">Sokun Thy</span>
+                            <span class="profile-role">Customer</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="dash-content" id="userMainContent">
+                <!-- Welcome -->
+                <div class="dash-header-welcome">
+                    <h1 id="welcomeUserText">Welcome back, Sokun Thy! 💕</h1>
+                    <p>Treat yourself to something sweet today!</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card pink-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="shopping-bag"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Total Orders</span>
+                        </div>
+                    </div>
+                    <div class="stat-card orange-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">Pending Orders</span>
+                        </div>
+                    </div>
+                    <div class="stat-card purple-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="heart"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Favorite Cakes</span>
+                        </div>
+                    </div>
+                    <div class="stat-card green-theme">
+                        <div class="stat-icon-box">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-value">350</span>
+                            <span class="stat-label">Reward Points</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Layout splits -->
+                <div class="dashboard-grid-user">
+                    <!-- Recent Orders List -->
+                    <div class="dash-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title">Recent Orders</h3>
+                            <button class="card-action-btn">View All</button>
+                        </div>
+                        <div class="orders-list-flex">
+                            <div class="order-list-item">
+                                <div class="order-item-left">
+                                    <img src="images/3.jpg" alt="Chocolate Cake" class="order-item-img">
+                                    <div class="order-item-details">
+                                        <span class="order-item-name">Chocolate Cake</span>
+                                        <span class="order-item-id-date">Order ID: #1025 • 25 May 2024</span>
+                                    </div>
+                                </div>
+                                <div class="order-item-right">
+                                    <span class="order-item-price">$25</span>
+                                    <span class="status-badge delivered">Delivered</span>
+                                    <button class="btn-track"
+                                        onclick="openTrackingModal('#1025', 'Chocolate Cake', 'delivered')">Track
+                                        Order</button>
+                                </div>
+                            </div>
+                            <div class="order-list-item">
+                                <div class="order-item-left">
+                                    <img src="images/2.jpg" alt="Strawberry Cake" class="order-item-img">
+                                    <div class="order-item-details">
+                                        <span class="order-item-name">Strawberry Cake</span>
+                                        <span class="order-item-id-date">Order ID: #1024 • 20 May 2024</span>
+                                    </div>
+                                </div>
+                                <div class="order-item-right">
+                                    <span class="order-item-price">$30</span>
+                                    <span class="status-badge preparing">Preparing</span>
+                                    <button class="btn-track"
+                                        onclick="openTrackingModal('#1024', 'Strawberry Cake', 'preparing')">Track
+                                        Order</button>
+                                </div>
+                            </div>
+                            <div class="order-list-item">
+                                <div class="order-item-left">
+                                    <img src="images/4.jpg" alt="Red Velvet Cake" class="order-item-img">
+                                    <div class="order-item-details">
+                                        <span class="order-item-name">Red Velvet Cake</span>
+                                        <span class="order-item-id-date">Order ID: #1023 • 15 May 2024</span>
+                                    </div>
+                                </div>
+                                <div class="order-item-right">
+                                    <span class="order-item-price">$28</span>
+                                    <span class="status-badge delivered">Delivered</span>
+                                    <button class="btn-track"
+                                        onclick="openTrackingModal('#1023', 'Red Velvet Cake', 'delivered')">Track
+                                        Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Cakes Card -->
+                    <div class="dash-card">
+                        <div class="card-header-flex">
+                            <h3 class="card-title">Favorite Cakes</h3>
+                            <button class="card-action-btn">View All</button>
+                        </div>
+                        <div class="fav-cakes-grid">
+                            <div class="fav-cake-card">
+                                <img src="images/3.jpg" alt="Chocolate Cake" class="fav-cake-img">
+                                <span class="fav-cake-name">Chocolate Cake</span>
+                                <div class="fav-cake-footer">
+                                    <span class="fav-cake-price">$25</span>
+                                    <button class="fav-heart-btn" onclick="toggleFavorite(this)">
+                                        <i data-lucide="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="fav-cake-card">
+                                <img src="images/2.jpg" alt="Strawberry Cake" class="fav-cake-img">
+                                <span class="fav-cake-name">Strawberry Cake</span>
+                                <div class="fav-cake-footer">
+                                    <span class="fav-cake-price">$30</span>
+                                    <button class="fav-heart-btn" onclick="toggleFavorite(this)">
+                                        <i data-lucide="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="fav-cake-card">
+                                <img src="images/5.jpg" alt="Cheese Cake" class="fav-cake-img">
+                                <span class="fav-cake-name">Cheese Cake</span>
+                                <div class="fav-cake-footer">
+                                    <span class="fav-cake-price">$22</span>
+                                    <button class="fav-heart-btn" onclick="toggleFavorite(this)">
+                                        <i data-lucide="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="fav-cake-card">
+                                <img src="images/1.jpg" alt="Rainbow Cake" class="fav-cake-img">
+                                <span class="fav-cake-name">Rainbow Cake</span>
+                                <div class="fav-cake-footer">
+                                    <span class="fav-cake-price">$26</span>
+                                    <button class="fav-heart-btn" onclick="toggleFavorite(this)">
+                                        <i data-lucide="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- TRACKING MODAL POPUP -->
+    <div id="trackingModal" class="modal-overlay" onclick="closeTrackingModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="document.getElementById('trackingModal').classList.remove('open')">
+                <i data-lucide="x"></i>
+            </button>
+            <h3 class="modal-title" id="modalOrderTitle">Track Order #1024</h3>
+
+            <div class="timeline" id="trackingTimeline">
+                <!-- Will be populated dynamically based on status -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                firebase.auth().onAuthStateChanged((user) => {
+                    if (user) {
+                        const role = user.email === 'admin@gmail.com' ? 'admin' : 'customer';
+                        const userProfile = {
+                            displayName: user.displayName || user.email.split('@')[0],
+                            email: user.email,
+                            photoURL: user.photoURL || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                            role: role
+                        };
+                        localStorage.setItem('sweetcake_user', role);
+                        localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                        renderDashboard(role);
+                    } else {
+                        // User is signed out, clear local storage and show auth view
+                        localStorage.removeItem('sweetcake_user');
+                        localStorage.removeItem('sweetcake_user_profile');
+                        document.getElementById('adminView').style.display = 'none';
+                        document.getElementById('userView').style.display = 'none';
+                        document.getElementById('authView').style.display = 'flex';
+                        document.body.style.backgroundColor = '#f8e1e7';
+                    }
+                });
+            } else {
+                // LocalStorage Fallback if Firebase not present
+                const currentUser = localStorage.getItem('sweetcake_user');
+                if (currentUser) {
+                    renderDashboard(currentUser);
+                }
+            }
+        });
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const pw = document.getElementById('loginPassword').value;
+
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                firebase.auth().signInWithEmailAndPassword(email, pw)
+                    .then((userCredential) => {
+                        const user = userCredential.user;
+                        const role = user.email === 'admin@gmail.com' ? 'admin' : 'customer';
+                        const userProfile = {
+                            displayName: user.displayName || user.email.split('@')[0],
+                            email: user.email,
+                            photoURL: user.photoURL || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                            role: role
+                        };
+                        localStorage.setItem('sweetcake_user', role);
+                        localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                        renderDashboard(role);
+                    })
+                    .catch((error) => {
+                        console.log("Firebase login error:", error);
+                        // For convenience in testing/demo, if the user doesn't exist, auto-create it!
+                        if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+                            firebase.auth().createUserWithEmailAndPassword(email, pw)
+                                .then((userCredential) => {
+                                    const user = userCredential.user;
+                                    const role = user.email === 'admin@gmail.com' ? 'admin' : 'customer';
+                                    const userProfile = {
+                                        displayName: user.displayName || user.email.split('@')[0],
+                                        email: user.email,
+                                        photoURL: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                                        role: role
+                                    };
+                                    localStorage.setItem('sweetcake_user', role);
+                                    localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                                    renderDashboard(role);
+                                })
+                                .catch((signUpError) => {
+                                    alert("Firebase Auth error: " + signUpError.message);
+                                });
+                        } else {
+                            alert("Firebase Auth login failed: " + error.message);
+                        }
+                    });
+            } else {
+                // Mock fallback
+                const role = email === 'admin@gmail.com' ? 'admin' : 'customer';
+                localStorage.setItem('sweetcake_user', role);
+                renderDashboard(role);
+            }
+        }
+
+        function handleGoogleLogin() {
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                firebase.auth().signInWithPopup(provider)
+                    .then((result) => {
+                        const user = result.user;
+                        const role = user.email === 'admin@gmail.com' ? 'admin' : 'customer';
+                        const userProfile = {
+                            displayName: user.displayName || user.email.split('@')[0],
+                            email: user.email,
+                            photoURL: user.photoURL || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                            role: role
+                        };
+                        localStorage.setItem('sweetcake_user', role);
+                        localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                        renderDashboard(role);
+                    })
+                    .catch((error) => {
+                        console.error("Google sign-in error, falling back to dynamic session:", error);
+                        // Fallback interactive prompt to allow real user test on local files/ports
+                        const userGmail = prompt("Google Sign-In popup was blocked or failed (e.g. when testing on local file://). Enter your Gmail address to simulate login:", "user@gmail.com");
+                        if (userGmail) {
+                            const namePart = userGmail.split('@')[0];
+                            const capitalizedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+                            const role = userGmail === 'admin@gmail.com' ? 'admin' : 'customer';
+                            const userProfile = {
+                                displayName: capitalizedName,
+                                email: userGmail,
+                                photoURL: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                                role: role
+                            };
+                            localStorage.setItem('sweetcake_user', role);
+                            localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                            renderDashboard(role);
+                        }
+                    });
+            } else {
+                console.log("Firebase Auth not loaded. Falling back to dynamic session.");
+                const userGmail = prompt("Firebase Auth SDK not active. Enter your Gmail address to simulate login:", "user@gmail.com");
+                if (userGmail) {
+                    const namePart = userGmail.split('@')[0];
+                    const capitalizedName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+                    const role = userGmail === 'admin@gmail.com' ? 'admin' : 'customer';
+                    const userProfile = {
+                        displayName: capitalizedName,
+                        email: userGmail,
+                        photoURL: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100',
+                        role: role
+                    };
+                    localStorage.setItem('sweetcake_user', role);
+                    localStorage.setItem('sweetcake_user_profile', JSON.stringify(userProfile));
+                    renderDashboard(role);
+                }
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('sweetcake_user');
+            localStorage.removeItem('sweetcake_user_profile');
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+                firebase.auth().signOut().catch(console.error);
+            }
+            document.getElementById('adminView').style.display = 'none';
+            document.getElementById('userView').style.display = 'none';
+            document.getElementById('authView').style.display = 'flex';
+            document.body.style.backgroundColor = '#f8e1e7'; // back to default
+        }
+
+        // Dictionary of fallback HTML templates for CORS/file:// offline support
+        const fallbackTemplates = {
+            'admin-dashboard': `
+                <div class="dash-header-welcome">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin!</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card pink-theme">
+                        <div class="stat-icon-box"><i data-lucide="cookie"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="adminActiveCakes">0</span><span class="stat-label">All cakes</span></div>
+                    </div>
+                    <div class="stat-card orange-theme">
+                        <div class="stat-icon-box"><i data-lucide="shopping-bag"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="adminTotalOrders">0</span><span class="stat-label">This month</span></div>
+                    </div>
+                    <div class="stat-card purple-theme">
+                        <div class="stat-icon-box"><i data-lucide="users"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="adminTotalCustomers">0</span><span class="stat-label">All time</span></div>
+                    </div>
+                    <div class="stat-card green-theme">
+                        <div class="stat-icon-box"><i data-lucide="dollar-sign"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="adminTotalSales">$0.00</span><span class="stat-label">This month</span></div>
+                    </div>
+                </div>
+                <div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+                    <div class="dash-card" style="grid-column: 1 / -1;">
+                        <div class="card-header-flex"><h3 class="card-title">Recent Orders</h3><button class="card-action-btn" onclick="switchTab('admin', 'orders')">View All</button></div>
+                        <div class="table-responsive">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr><th>Order ID</th><th>Customer</th><th>Cake</th><th>Price</th><th>Status</th></tr>
+                                </thead>
+                                <tbody id="adminRecentOrdersTableBody">
+                                    <tr><td colspan="5" style="text-align: center; padding: 2rem; color: var(--dash-text-sub);">No orders found.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-cakes': `
+                <div class="dash-header-welcome"><h1>Cakes Inventory</h1><p>Manage sweet products, descriptions, prices and catalog availability.</p></div>
+                <div class="dash-card">
+                    <div class="card-header-flex"><h3 class="card-title">Cakes List</h3><button class="btn btn-primary add-crud-btn" data-entity="cakes"><i data-lucide="plus"></i> Add New Cake</button></div>
+                    <div class="table-responsive" style="margin-top: 1.5rem;">
+                        <div class="admin-table">
+                            <div class="admin-table-header">
+                                <div class="admin-cell">Image</div><div class="admin-cell">Name</div><div class="admin-cell">Category</div><div class="admin-cell">Price</div><div class="admin-cell">Available</div><div class="admin-cell actions-cell">Actions</div>
+                            </div>
+                            <div id="adminCakesList"></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-orders': `
+                <div class="dash-header-welcome"><h1>Manage Orders</h1><p>View client bookings, total billings, track status and update order progression.</p></div>
+                <div class="dash-card">
+                    <div class="card-header-flex"><h3 class="card-title">Bookings & Orders List</h3><button class="btn btn-primary add-crud-btn" data-entity="bookings"><i data-lucide="plus"></i> Add New Booking</button></div>
+                    <div class="table-responsive" style="margin-top: 1.5rem;">
+                        <div class="admin-table">
+                            <div class="admin-table-header">
+                                <div class="admin-cell">Order ID</div><div class="admin-cell">Customer</div><div class="admin-cell items-cell">Cake</div><div class="admin-cell">Date</div><div class="admin-cell">Price</div><div class="admin-cell">Status</div><div class="admin-cell actions-cell" style="flex: 1.2;">Actions</div>
+                            </div>
+                            <div id="adminBookingsList"></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-customers': `
+                <div class="dash-header-welcome"><h1>Customers list</h1><p>Manage customer directory, view loyalty points status, and membership VIP tier levels.</p></div>
+                <div class="dash-card">
+                    <div class="card-header-flex"><h3 class="card-title">All Customers</h3><button class="btn btn-primary add-crud-btn" data-entity="owners"><i data-lucide="plus"></i> Add New Customer</button></div>
+                    <div class="table-responsive" style="margin-top: 1.5rem;">
+                        <div class="admin-table">
+                            <div class="admin-table-header">
+                                <div class="admin-cell">Name</div><div class="admin-cell">Email</div><div class="admin-cell">Phone</div><div class="admin-cell">VIP Tier</div><div class="admin-cell">Loyalty Points</div><div class="admin-cell actions-cell">Actions</div>
+                            </div>
+                            <div id="adminOwnersList"></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-sales': `
+                <div class="dash-header-welcome"><h1>Sales & User Management</h1><p>View detailed sales overview and manage user login credentials/roles.</p></div>
+                <div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+                    <div class="dash-card">
+                        <div class="card-header-flex"><h3 class="card-title">Earnings Breakdown</h3></div>
+                        <div style="padding: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Gross Revenue</span>
+                                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">$0.00</h2>
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+                            </div>
+                            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Avg. Order Value</span>
+                                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">$0.00</h2>
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+                            </div>
+                            <div style="background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                                <span style="font-size: 0.9rem; color: var(--text-secondary); display: block; margin-bottom: 0.5rem;">Cakes Sold</span>
+                                <h2 style="font-size: 2rem; color: var(--text-color); font-weight: 700;">0 Cakes</h2>
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);"><i data-lucide="minus"></i> 0.0% growth</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-card" style="margin-top: 1.5rem;">
+                        <div class="card-header-flex"><h3 class="card-title">User Accounts</h3><button class="btn btn-primary add-crud-btn" data-entity="users"><i data-lucide="plus"></i> Add New User</button></div>
+                        <div class="table-responsive" style="margin-top: 1.5rem;">
+                            <div class="admin-table">
+                                <div class="admin-table-header">
+                                    <div class="admin-cell">Username</div><div class="admin-cell">Email Address</div><div class="admin-cell">System Role</div><div class="admin-cell actions-cell">Actions</div>
+                                </div>
+                                <div id="adminUsersList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-reviews': `
+                <div class="dash-header-welcome"><h1>Customer Reviews</h1><p>View and manage reviews submitted by users. Approve, hide, or delete feedback.</p></div>
+                <div class="dash-card">
+                    <div class="card-header-flex"><h3 class="card-title">Reviews Moderation</h3></div>
+                    <div class="table-responsive" style="margin-top: 1.5rem;">
+                        <div class="admin-table">
+                            <div class="admin-table-header">
+                                <div class="admin-cell">Customer</div><div class="admin-cell" style="flex: 1.2;">Cake / Product</div><div class="admin-cell">Rating</div><div class="admin-cell" style="flex: 2;">Review Comment</div><div class="admin-cell">Status</div><div class="admin-cell actions-cell" style="flex: 1.2;">Actions</div>
+                            </div>
+                            <div id="adminReviewsList"></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-messages': `
+                <div class="dash-header-welcome">
+                    <h1>Consultation Messages</h1>
+                    <p>View consultation requests and client messages sent from the Contact page.</p>
+                </div>
+                <div class="dash-card">
+                    <div class="card-header-flex"><h3 class="card-title">Inbound Messages</h3></div>
+                    <div class="table-responsive" style="margin-top: 1.5rem;">
+                        <div class="admin-table">
+                            <div class="admin-table-header">
+                                <div class="admin-cell">Name</div><div class="admin-cell">Email</div><div class="admin-cell">Date</div><div class="admin-cell">Type</div><div class="admin-cell" style="flex: 2;">Message</div><div class="admin-cell actions-cell">Actions</div>
+                            </div>
+                            <div id="adminMessagesList"></div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'admin-settings': `
+                <div class="dash-header-welcome"><h1>Settings</h1><p>Configure dashboard preferences, admin credentials, and storefront details.</p></div>
+                <div class="dashboard-grid-admin" style="grid-template-columns: 1fr;">
+                    <div class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">Admin Profile</h3>
+                        <form id="adminProfileForm" onsubmit="event.preventDefault(); showToast('Admin profile updated successfully.');">
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Admin Username</label><input type="text" class="form-control" style="width: 100%; max-width: 400px;" value="Administrator" required></div>
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Notification Email Address</label><input type="email" class="form-control" style="width: 100%; max-width: 400px;" value="admin@sweetcake.com" required></div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                    <div class="dash-card" style="margin-top: 1.5rem; border: 1px solid rgba(220, 53, 69, 0.2);">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem; color: #dc3545;">Danger Zone</h3>
+                        <p style="color: var(--dash-text-sub); font-size: 0.9rem; margin-bottom: 1.5rem;">Permanently clear all user orders and reviews from the live Firestore database.</p>
+                        <button type="button" class="btn" style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="clearFirestoreOrders()">Clear Firestore Orders & Reviews</button>
+                    </div>
+                </div>
+            `,
+            'user-dashboard': `
+                <div class="dash-header-welcome"><h1 id="welcomeUserText">Welcome back! 💕</h1><p>Treat yourself to something sweet today!</p></div>
+                <div class="stats-grid">
+                    <div class="stat-card pink-theme">
+                        <div class="stat-icon-box"><i data-lucide="shopping-bag"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="profileHeaderBookings">0</span><span class="stat-label">Total Orders</span></div>
+                    </div>
+                    <div class="stat-card orange-theme">
+                        <div class="stat-icon-box"><i data-lucide="clock"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="userPendingOrdersCount">0</span><span class="stat-label">Pending Orders</span></div>
+                    </div>
+                    <div class="stat-card purple-theme">
+                        <div class="stat-icon-box"><i data-lucide="heart"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="userFavCakesCount">0</span><span class="stat-label">Favorite Cakes</span></div>
+                    </div>
+                    <div class="stat-card green-theme">
+                        <div class="stat-icon-box"><i data-lucide="award"></i></div>
+                        <div class="stat-details"><span class="stat-value" id="userPointsVal">0</span><span class="stat-label">Reward Points</span></div>
+                    </div>
+                </div>
+                <div class="dashboard-grid-user">
+                    <div class="dash-card">
+                        <div class="card-header-flex"><h3 class="card-title">Recent Orders</h3><button class="card-action-btn" onclick="switchTab('user', 'orders')">View All</button></div>
+                        <div class="orders-list-flex" id="userDashboardRecentOrders">
+                            <div style="text-align: center; padding: 2rem; color: var(--dash-text-sub); width: 100%;">No orders found. Place your first order today!</div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-header-flex"><h3 class="card-title">Favorite Cakes</h3><button class="card-action-btn" onclick="switchTab('user', 'favorites')">View All</button></div>
+                        <div class="fav-cakes-grid" id="userDashboardFavCakes">
+                            <div style="text-align: center; padding: 2rem; color: var(--dash-text-sub); width: 100%;">No favorite cakes yet. Browse our selection and add your favorites!</div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'user-orders': `
+                <div class="dash-header-welcome"><h1>My Orders</h1><p>View your booking history, track order status, or reserve a new customized cake delivery.</p></div>
+                <div class="dashboard-grid-user" style="grid-template-columns: 1.2fr 1fr; gap: 1.5rem;">
+                    <div class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 1rem;">Order & Appointment History</h3>
+                        <div class="orders-list-flex" id="userOrdersList"></div>
+                    </div>
+                    <div class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">Book Cake Appointment</h3>
+                        <form id="userBookingForm">
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Select Cake / Service</label><select id="bookingCakeSelect" class="form-control" style="width: 100%;" required></select></div>
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Desired Delivery/Pickup Date</label><input type="date" id="bookingDateInput" class="form-control" style="width: 100%;" required></div>
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Special Instructions / Notes</label><textarea id="bookingNotesInput" class="form-control" style="width: 100%; height: 80px;" placeholder="Eggless, write 'Happy Birthday Sokun', extra strawberries..."></textarea></div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Book Now</button>
+                        </form>
+                    </div>
+                </div>
+            `,
+            'user-favorites': `
+                <div class="dash-header-welcome"><h1>Favorite Cakes</h1><p>Your curated sweet shortlist. Quick-link to purchase or manage favorites.</p></div>
+                <div class="dash-card">
+                    <h3 class="card-title" style="margin-bottom: 1.5rem;">My Favorites</h3>
+                    <div class="fav-cakes-grid" id="userFavoritesList"></div>
+                </div>
+                    <div class="fav-cakes-grid" id="userFavoritesList"></div>
+                </div>
+            `,
+            'user-profile': `
+                <div class="dash-header-welcome"><h1>My Profile</h1><p>Update your personal info, change account email and phone number details.</p></div>
+                <div class="dashboard-grid-user" style="grid-template-columns: 1fr;">
+                    <div class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">Update Account Details</h3>
+                        <div style="display: flex; gap: 2rem; align-items: center; margin-bottom: 2rem; background: var(--light-pink); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-pink);">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100" alt="Customer Avatar" class="profile-avatar" id="profileAvatarLarge" style="width: 80px; height: 80px; border-radius: 50%;">
+                            <div>
+                                <h2 id="profileHeaderName" style="font-size: 1.4rem; font-weight: 700;">Sokun Thy</h2>
+                                <p id="profileHeaderEmail" style="color: var(--text-secondary); font-size: 0.9rem;">sokun@gmail.com</p>
+                                <div style="margin-top: 0.5rem;"><span class="status-badge badge-approved">Gold VIP Member</span></div>
+                            </div>
+                        </div>
+                        <form id="userProfileForm">
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Full Name</label><input type="text" id="userProfileNameInput" class="form-control" style="width: 100%; max-width: 400px;" value="Sokun Thy" required></div>
+                            <div class="form-group" style="margin-bottom: 1rem;"><label>Email Address</label><input type="email" id="userProfileEmailInput" class="form-control" style="width: 100%; max-width: 400px;" value="sokun@gmail.com" required></div>
+                            <div class="form-group" style="margin-bottom: 1.5rem;"><label>Phone Number</label><input type="text" id="userProfilePhone" class="form-control" style="width: 100%; max-width: 400px;" value="+1 (555) 234-5678" required></div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            `,
+            'user-settings': `
+                <div class="dash-header-welcome"><h1>Settings</h1><p>Configure notifications, visual appearance preferences, and system alerts.</p></div>
+                <div class="dashboard-grid-user" style="grid-template-columns: 1fr;">
+                    <div class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem;">Visual & System Settings</h3>
+                        <form id="userSettingsForm" onsubmit="event.preventDefault(); showToast('Settings saved.');">
+                            <div class="form-group" style="flex-direction: row; gap: 0.5rem; align-items: center; margin-bottom: 1rem;"><input type="checkbox" id="userReceivePromo" checked><label for="userReceivePromo">Receive promotional cake offers & discounts via email</label></div>
+                            <div class="form-group" style="flex-direction: row; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;"><input type="checkbox" id="userOrderUpdates" checked><label for="userOrderUpdates">SMS notifications for order status progression updates</label></div>
+                            <button type="submit" class="btn btn-primary">Save Preferences</button>
+                        </form>
+                    </div>
+                    <div class="dash-card" style="margin-top: 1.5rem; border: 1px solid rgba(220, 53, 69, 0.2);">
+                        <h3 class="card-title" style="margin-bottom: 1.5rem; color: #dc3545;">Danger Zone</h3>
+                        <p style="color: var(--dash-text-sub); font-size: 0.9rem; margin-bottom: 1.5rem;">Permanently delete your account and all associated data. This action is irreversible.</p>
+                        <button type="button" class="btn" style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;" onclick="deleteCurrentUserAccount()">Delete Account</button>
+                    </div>
+                </div>
+            `
+        };
+
+        function updateDOMWithUserProfile() {
+            const profileStr = localStorage.getItem('sweetcake_user_profile');
+            if (!profileStr) return;
+
+            try {
+                const profile = JSON.parse(profileStr);
+
+                // Update Admin Topbar
+                const adminNameEl = document.getElementById('adminProfileName');
+                const adminAvatarEl = document.getElementById('adminProfileAvatar');
+                if (adminNameEl) adminNameEl.textContent = profile.displayName;
+                if (adminAvatarEl) adminAvatarEl.src = profile.photoURL;
+
+                // Update User Topbar
+                const userNameEl = document.getElementById('userProfileName');
+                const userAvatarEl = document.getElementById('userProfileAvatar');
+                if (userNameEl) userNameEl.textContent = profile.displayName;
+                if (userAvatarEl) userAvatarEl.src = profile.photoURL;
+
+                // Update Welcome Message
+                const welcomeTextEl = document.getElementById('welcomeUserText');
+                if (welcomeTextEl) welcomeTextEl.textContent = `Welcome back, ${profile.displayName}! `;
+
+                // Update Profile Tab Elements (if loaded)
+                const profileHeaderName = document.getElementById('profileHeaderName');
+                const profileHeaderEmail = document.getElementById('profileHeaderEmail');
+                const profileFormName = document.getElementById('userProfileNameInput');
+                const profileFormEmail = document.getElementById('userProfileEmailInput');
+                const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+
+                if (profileHeaderName) profileHeaderName.textContent = profile.displayName;
+                if (profileHeaderEmail) profileHeaderEmail.textContent = profile.email;
+                if (profileAvatarLarge) profileAvatarLarge.src = profile.photoURL;
+                if (profileFormName) profileFormName.value = profile.displayName;
+                if (profileFormEmail) profileFormEmail.value = profile.email;
+            } catch (e) {
+                console.error("Error updating user profile DOM:", e);
+            }
+        }
+
+        async function clearFirestoreOrders() {
+            if (confirm("Are you sure you want to clear all orders and reviews from Firestore? This will permanently reset the database.")) {
+                if (typeof firebase !== 'undefined') {
+                    const db = firebase.firestore();
+                    try {
+                        // Clear orders collection
+                        const ordersSnapshot = await db.collection('orders').get();
+                        const batch = db.batch();
+                        ordersSnapshot.forEach(doc => {
+                            batch.delete(doc.ref);
+                        });
+                        await batch.commit();
+
+                        // Clear reviews collection
+                        const reviewsSnapshot = await db.collection('reviews').get();
+                        const reviewsBatch = db.batch();
+                        reviewsSnapshot.forEach(doc => {
+                            reviewsBatch.delete(doc.ref);
+                        });
+                        await reviewsBatch.commit();
+
+                        // Clear localStorage
+                        localStorage.setItem('cakes_orders', JSON.stringify([]));
+                        localStorage.setItem('cakes_reviews', JSON.stringify([]));
+
+                        alert("Firestore orders and reviews cleared successfully!");
+                        window.location.reload();
+                    } catch (err) {
+                        console.error("Error resetting Firestore:", err);
+                        alert("Error resetting database: " + err.message);
+                    }
+                } else {
+                    alert("Firebase SDK not found.");
+                }
+            }
+        }
+
+        function deleteCurrentUserAccount() {
+            if (confirm("Are you sure you want to permanently delete your account? This action cannot be undone.")) {
+                if (typeof firebase !== 'undefined' && firebase.auth) {
+                    const user = firebase.auth().currentUser;
+                    if (user) {
+                        user.delete().then(() => {
+                            alert("Your account has been deleted successfully.");
+                            localStorage.removeItem('sweetcake_user_profile');
+                            handleLogout();
+                        }).catch((error) => {
+                            console.error("Error deleting user account:", error);
+                            if (error.code === 'auth/requires-recent-login') {
+                                alert("Please sign out and sign back in to delete your account.");
+                            } else {
+                                alert("Could not delete account: " + error.message);
+                            }
+                        });
+                        return;
+                    }
+                }
+                // Fallback / local session deletion
+                alert("Account has been deleted locally.");
+                localStorage.removeItem('sweetcake_user_profile');
+                handleLogout();
+            }
+        }
+
+        function renderDashboard(role) {
+            try {
+                const profileStr = localStorage.getItem('sweetcake_user_profile');
+                if (profileStr) {
+                    const profile = JSON.parse(profileStr);
+                    if (typeof firebase !== 'undefined' && firebase.firestore) {
+                        // Firebase is active. Always write to Firestore directly to avoid destructive array overwrites
+                        const uid = (firebase.auth().currentUser) ? firebase.auth().currentUser.uid : 'mock_' + profile.email.replace(/[^a-zA-Z0-9]/g, '');
+                        
+                        // 1. Sync to Users List (System Accounts)
+                        firebase.firestore().collection('users').doc(uid).set({
+                            id: uid,
+                            username: profile.displayName || profile.email.split('@')[0],
+                            email: profile.email,
+                            role: profile.role === 'admin' ? 'Admin' : 'Customer'
+                        }, { merge: true }).catch(console.error);
+
+                        // 2. Sync to Customers List (if they are a customer)
+                        firebase.firestore().collection('customers').doc(uid).set({
+                            id: uid,
+                            name: profile.displayName || profile.email.split('@')[0],
+                            email: profile.email,
+                            phone: 'N/A',
+                            vipLevel: 'Bronze',
+                            points: 0
+                        }, { merge: true }).catch(console.error);
+                        
+                    } else {
+                        // Pure LocalStorage Fallback (Firebase not loaded at all)
+                        let usersList = JSON.parse(localStorage.getItem('cakes_users')) || [];
+                        const existing = usersList.find(u => u.email === profile.email);
+                        if (!existing) {
+                            usersList.push({
+                                id: Date.now().toString(),
+                                username: profile.displayName || profile.email.split('@')[0],
+                                email: profile.email,
+                                role: profile.role === 'admin' ? 'Admin' : 'Customer'
+                            });
+                            localStorage.setItem('cakes_users', JSON.stringify(usersList));
+                        }
+                        
+                        let ownersList = JSON.parse(localStorage.getItem('cakes_owners')) || [];
+                        const existingOwner = ownersList.find(u => u.email === profile.email);
+                        if (!existingOwner) {
+                            ownersList.push({
+                                id: Date.now().toString(),
+                                name: profile.displayName || profile.email.split('@')[0],
+                                email: profile.email,
+                                phone: 'N/A',
+                                vipLevel: 'Bronze',
+                                points: 0
+                            });
+                            localStorage.setItem('cakes_owners', JSON.stringify(ownersList));
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error("Error syncing user to global list:", e);
+            }
+
+            document.getElementById('authView').style.display = 'none';
+            document.body.style.backgroundColor = 'var(--dash-bg)';
+
+            if (role === 'admin') {
+                document.getElementById('adminView').style.display = 'flex';
+                document.getElementById('userView').style.display = 'none';
+                switchTab('admin', 'dashboard');
+            } else {
+                document.getElementById('adminView').style.display = 'none';
+                document.getElementById('userView').style.display = 'flex';
+                switchTab('user', 'dashboard');
+            }
+
+            updateDOMWithUserProfile();
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        function toggleSidebar(role) {
+            const sidebar = document.getElementById(`${role}Sidebar`);
+            sidebar.classList.toggle('mobile-open');
+        }
+
+        async function switchTab(role, tabName) {
+            // Remove active classes
+            const links = document.querySelectorAll(`#${role}Sidebar .sidebar-link`);
+            links.forEach(link => link.classList.remove('active'));
+
+            // Set current clicked as active
+            let targetLink = null;
+            if (window.event && window.event.currentTarget && window.event.currentTarget.classList && window.event.currentTarget.classList.contains('sidebar-link')) {
+                targetLink = window.event.currentTarget;
+            } else {
+                links.forEach(link => {
+                    const clickAttr = link.getAttribute('onclick');
+                    if (clickAttr && clickAttr.includes(`'${tabName}'`)) {
+                        targetLink = link;
+                    }
+                });
+            }
+            if (targetLink && targetLink.classList) targetLink.classList.add('active');
+
+            // Close mobile sidebar
+            const sidebar = document.getElementById(`${role}Sidebar`);
+            if (sidebar) sidebar.classList.remove('mobile-open');
+
+            const contentArea = document.getElementById(`${role}MainContent`);
+            if (!contentArea) return;
+
+            try {
+                // Try fetching dynamically from the files
+                const response = await fetch(`sections/${role}-${tabName}.html`);
+                if (!response.ok) throw new Error('Failed to load file');
+                const html = await response.text();
+                contentArea.innerHTML = html;
+            } catch (err) {
+                console.warn('Failed to fetch section file (e.g. CORS block under file://). Falling back to inline templates.', err);
+                const fallbackHtml = fallbackTemplates[`${role}-${tabName}`];
+                if (fallbackHtml) {
+                    contentArea.innerHTML = fallbackHtml;
+                } else {
+                    contentArea.innerHTML = `<div class="dash-card"><p>Failed to load ${tabName} section.</p></div>`;
+                }
+            }
+
+            // Customize welcome message specifically if user-dashboard is loaded with another email
+            if (role === 'user' && tabName === 'dashboard') {
+                const emailInput = document.getElementById('loginEmail').value.trim();
+                if (emailInput && emailInput !== 'sokun@gmail.com') {
+                    const cleanName = emailInput.split('@')[0];
+                    const capitalized = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+                    const welcomeTxt = document.getElementById('welcomeUserText');
+                    if (welcomeTxt) welcomeTxt.textContent = `Welcome back, ${capitalized}! `;
+                }
+            }
+
+            updateDOMWithUserProfile();
+
+            // Re-render Lucide icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Refresh data binding for newly loaded HTML elements
+            if (typeof window.refreshDashboards === 'function') {
+                window.refreshDashboards();
+            }
+        }
+
+        function toggleFavorite(button) {
+            const icon = button.querySelector('i');
+            const isFilled = icon.style.fill !== 'none' && icon.style.fill !== '';
+
+            if (isFilled) {
+                icon.style.fill = 'none';
+                icon.style.stroke = 'currentColor';
+            } else {
+                icon.style.fill = 'var(--stat-pink-color)';
+                icon.style.stroke = 'var(--stat-pink-color)';
+            }
+        }
+
+        function openTrackingModal(orderId, cakeName, status) {
+            document.getElementById('modalOrderTitle').textContent = `Track Order ${orderId} (${cakeName})`;
+            const timeline = document.getElementById('trackingTimeline');
+
+            let timelineHtml = '';
+
+            if (status === 'delivered') {
+                timelineHtml = `
+                    <div class="timeline-step completed">
+                        <div class="timeline-dot"><i data-lucide="check"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Order Placed</span>
+                            <span class="timeline-desc">We have received your order.</span>
+                            <span class="timeline-time">10:00 AM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="timeline-dot"><i data-lucide="check"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Preparing</span>
+                            <span class="timeline-desc">Chef is baking your delicious cake.</span>
+                            <span class="timeline-time">11:30 AM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="timeline-dot"><i data-lucide="check"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Out for Delivery</span>
+                            <span class="timeline-desc">Rider is delivering to your location.</span>
+                            <span class="timeline-time">02:15 PM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step completed">
+                        <div class="timeline-dot"><i data-lucide="check"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Delivered</span>
+                            <span class="timeline-desc">Enjoy your handcrafted cake!</span>
+                            <span class="timeline-time">02:40 PM</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                timelineHtml = `
+                    <div class="timeline-step completed">
+                        <div class="timeline-dot"><i data-lucide="check"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Order Placed</span>
+                            <span class="timeline-desc">We have received your order.</span>
+                            <span class="timeline-time">01:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step active">
+                        <div class="timeline-dot"><i data-lucide="clock"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Preparing</span>
+                            <span class="timeline-desc">Chef is currently baking and decorating.</span>
+                            <span class="timeline-time">In Progress</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot"><i data-lucide="truck"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Out for Delivery</span>
+                            <span class="timeline-desc">Rider will pick up shortly.</span>
+                            <span class="timeline-time">Pending</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot"><i data-lucide="package"></i></div>
+                        <div class="timeline-content">
+                            <span class="timeline-title">Delivered</span>
+                            <span class="timeline-desc">Arriving at your doorstep.</span>
+                            <span class="timeline-time">Pending</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            timeline.innerHTML = timelineHtml;
+            document.getElementById('trackingModal').classList.add('open');
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        function closeTrackingModal(event) {
+            if (event.target.id === 'trackingModal') {
+                document.getElementById('trackingModal').classList.remove('open');
+            }
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

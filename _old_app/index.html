@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweetcake | Handcrafted Luxury Cakes</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-accent">sweet</span>cake
+        </div>
+        <nav class="nav-desktop">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="about.html" class="nav-link">About us</a>
+            <a href="location.html" class="nav-link">Location & hours</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <a href="account.html" class="account-trigger" aria-label="Account">
+                <i data-lucide="user"></i>
+                <span>Account</span>
+            </a>
+            <button class="cart-trigger" id="cartTrigger" aria-label="Open cart">
+                <i data-lucide="shopping-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Award-winning Bakeries</div>
+                <h1 class="hero-title">Do u <br>like <span>cake?</span></h1>
+                <p class="hero-description">
+                    Indulge in sweet elegance. Our artisanal cakes are handcrafted with organic ingredients, delicate
+                    textures, and flavors that tell a story.
+                </p>
+                <div class="hero-actions">
+                    <a href="services.html" class="btn btn-primary">Explore Menu</a>
+
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">4.9</span>
+                        <span class="stat-lbl">Rating (5k+ reviews)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-lbl">Natural ingredients</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-spotlight">
+                <div class="spotlight-card">
+                    <div class="spotlight-img-wrapper">
+                        <img src="images/3.jpg" alt="Raspberry Chocolate Ganache Cake" class="spotlight-img">
+                    </div>
+                    <div class="spotlight-info">
+                        <div class="spotlight-meta">
+                            <span class="spotlight-tag">Today's Special</span>
+                            <div class="rating-stars">
+                                <i data-lucide="star" class="star-filled"></i>
+                                <i data-lucide="star" class="star-filled"></i>
+                                <i data-lucide="star" class="star-filled"></i>
+                                <i data-lucide="star" class="star-filled"></i>
+                                <i data-lucide="star" class="star-filled"></i>
+                            </div>
+                        </div>
+                        <h3 class="spotlight-name">Raspberry Chocolate Ganache</h3>
+                        <p class="spotlight-desc">Rich Belgian dark chocolate layers topped with fresh raspberries and
+                            gold flake accents.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Highlights Section -->
+    <section class="collection" id="collection-preview" style="padding-bottom: 4rem;">
+        <div class="section-header">
+            <h2 class="section-title">Signature Delights</h2>
+            <p class="section-subtitle">A sneak peek of our popular boutique designs. Handcrafted to order.</p>
+        </div>
+
+        <div class="cake-grid">
+            <!-- Card 2 -->
+            <div class="cake-card">
+                <span class="card-badge">Best Seller</span>
+                <div class="cake-img-wrapper">
+                    <img src="images/2.jpg" alt="White Chocolate Strawberry" class="cake-img">
+                </div>
+                <div class="cake-details">
+                    <h3 class="cake-name">White Chocolate Strawberry</h3>
+                    <p class="cake-desc">Velvety white chocolate mousse with wild strawberry jam fillings.</p>
+                    <div class="cake-footer">
+                        <span class="cake-price">$45.00</span>
+                        <button class="btn-add-cart btn-add-to-cart" data-id="2" data-name="White Chocolate Strawberry"
+                            data-price="45.00" data-img="images/2.jpg" aria-label="Add to cart">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="cake-card">
+                <div class="cake-img-wrapper">
+                    <img src="images/11.jpg" alt="Pistachio Matcha Mousse" class="cake-img">
+                </div>
+                <div class="cake-details">
+                    <h3 class="cake-name">Pistachio Matcha Mousse</h3>
+                    <p class="cake-desc">Delicate layers of Uji matcha sponge and creamy Sicilian pistachio paste.</p>
+                    <div class="cake-footer">
+                        <span class="cake-price">$52.00</span>
+                        <button class="btn-add-cart btn-add-to-cart" data-id="3" data-name="Pistachio Matcha Mousse"
+                            data-price="52.00" data-img="images/3.jpg" aria-label="Add to cart">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="cake-card">
+                <div class="cake-img-wrapper">
+                    <img src="images/5.jpg" alt="Dark Chocolate Truffle" class="cake-img">
+                </div>
+                <div class="cake-details">
+                    <h3 class="cake-name">Dark Chocolate Truffle</h3>
+                    <p class="cake-desc">Decadent 70% dark single-origin chocolate with rich chocolate crumbs.</p>
+                    <div class="cake-footer">
+                        <span class="cake-price">$50.00</span>
+                        <button class="btn-add-cart btn-add-to-cart" data-id="5" data-name="Dark Chocolate Truffle"
+                            data-price="50.00" data-img="images/5.jpg" aria-label="Add to cart">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3.5rem;">
+            <a href="services.html" class="btn btn-primary">View Full Menu</a>
+        </div>
+    </section>
+
+    <!-- Quick Story Promo -->
+    <section class="customizer" style="padding: 5rem 6%; border-top: 1px solid var(--border-color);">
+        <div class="customizer-container" style="align-items: center;">
+            <div class="customizer-visual" style="height: 420px;">
+                <div class="dynamic-cake-visual">
+                    <img src="images/4.jpg" alt="Baking Artistry">
+                </div>
+            </div>
+            <div>
+                <div class="hero-badge">Our Craft</div>
+                <h2 class="section-title" style="font-size: 2.6rem; margin-bottom: 1.2rem;">Finest Ingredients.
+                    Unmatched Craftsmanship.</h2>
+                <p class="section-subtitle" style="text-align: left; max-width: 100%; margin-bottom: 2rem;">
+                    Every cake we design is built from scratch at our studio. We work with local dairy farms and organic
+                    fruit growers to source the freshest eggs, cream, and seasonal berries. Our attention to details
+                    ensures each layer is balanced, moist, and visually spectacular.
+                </p>
+                <a href="about.html" class="btn btn-secondary">Learn Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="section-header">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-subtitle">Real reviews from our lovely cake enthusiasts</p>
+        </div>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"The Raspberry Chocolate Ganache was the centerpiece of our wedding. Absolute
+                    perfection in terms of texture and not overly sweet!"</p>
+                <div class="review-author">
+                    <span class="author-name">Clara Oswald</span>
+                    <span class="author-title">Bride</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"Design-wise, it's a masterpiece. Taste-wise, it blew everyone away. The Matcha
+                    Pistachio cake is out of this world!"</p>
+                <div class="review-author">
+                    <span class="author-name">Sebastian V.</span>
+                    <span class="author-title">Creative Director</span>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="rating-stars">
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                    <i data-lucide="star" class="star-filled"></i>
+                </div>
+                <p class="review-text">"Ordering was extremely simple. The custom design tool was fun to use, and
+                    delivery was prompt and careful."</p>
+                <div class="review-author">
+                    <span class="author-name">Elena Rostova</span>
+                    <span class="author-title">Event Planner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Shopping Bag</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <div class="empty-cart-message">
+                    <i data-lucide="shopping-bag" class="empty-icon"></i>
+                    <p>Your bag is empty.</p>
+                    <a href="services.html" class="btn btn-secondary btn-sm">Shop Collection</a>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-totals">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="cartToast">
+        <span class="toast-message">Added to your bag!</span>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col footer-brand">
+                <div class="logo">
+                    <span class="logo-accent"
+                        style="font-style: italic; font-family: var(--font-heading); font-weight: 400; color: #D81B60;">Sweet</span>Cake
+                </div>
+                <p class="footer-desc">SweetCake brings joy to every celebration with freshly baked cakes, modern
+                    designs, and a touch of love.</p>
+
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html" class="footer-link-item"><i data-lucide="chevron-right"></i> New</a>
+                    </li>
+                    <li><a href="about.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Why Us</a>
+                    </li>
+                    <li><a href="contact.html" class="footer-link-item"><i data-lucide="chevron-right"></i> Contact
+                            Us</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignIn</a></li>
+                    <li><a href="account.html" class="footer-link-item"><i data-lucide="chevron-right"></i> SignUp</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-title">Information</h4>
+                <ul class="footer-info-list">
+                    <li class="info-list-item">
+                        <i data-lucide="mail"></i>
+                        <span>hello@example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="globe"></i>
+                        <span>example.com</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="phone"></i>
+                        <span>+01 023-456-456</span>
+                    </li>
+                    <li class="info-list-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>Phnom Penh</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sweetcake. All rights reserved.</p>
+            <p>Handcrafted with love.</p>
+        </div>
+    </footer>
+    <!-- Floating Navigation for Mobile -->
+    <div class="floating-nav">
+        <a href="index.html" class="float-nav-link active" aria-label="Home"><i data-lucide="home"></i></a>
+        <a href="services.html" class="float-nav-link" aria-label="Services"><i data-lucide="grid"></i></a>
+        <a href="about.html" class="float-nav-link" aria-label="About us"><i data-lucide="users"></i></a>
+        <a href="location.html" class="float-nav-link" aria-label="Hours"><i data-lucide="clock"></i></a>
+        <button class="float-nav-link float-cart-trigger" id="floatCartTrigger" aria-label="Cart">
+            <i data-lucide="shopping-bag"></i>
+            <span class="cart-badge-float" id="floatCartBadge">0</span>
+        </button>
+        <a href="account.html" class="float-nav-link" aria-label="Account"><i data-lucide="user"></i></a>
+    </div>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-db.js"></script>
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

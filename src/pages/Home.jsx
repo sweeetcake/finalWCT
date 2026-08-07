@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Plus } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 
 const Home = () => {
+  const { addToCart } = useCart();
+
   return (
     <main>
       {/* Hero Section */}
@@ -74,7 +77,16 @@ const Home = () => {
                       <p className="cake-desc">Velvety white chocolate mousse with wild strawberry jam fillings.</p>
                       <div className="cake-footer">
                           <span className="cake-price">$45.00</span>
-                          <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                          <button
+                              className="btn-add-cart btn-add-to-cart"
+                              aria-label="Add to cart"
+                              onClick={() => addToCart({
+                                id: 'white-chocolate-strawberry',
+                                name: 'White Chocolate Strawberry',
+                                price: 45.0,
+                                img: '/images/2.jpg',
+                              })}
+                          >
                               <Plus />
                           </button>
                       </div>
@@ -91,7 +103,16 @@ const Home = () => {
                       <p className="cake-desc">Delicate layers of Uji matcha sponge and creamy Sicilian pistachio paste.</p>
                       <div className="cake-footer">
                           <span className="cake-price">$52.00</span>
-                          <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                          <button
+                              className="btn-add-cart btn-add-to-cart"
+                              aria-label="Add to cart"
+                              onClick={() => addToCart({
+                                id: 'pistachio-matcha-mousse',
+                                name: 'Pistachio Matcha Mousse',
+                                price: 52.0,
+                                img: '/images/11.jpg',
+                              })}
+                          >
                               <Plus />
                           </button>
                       </div>
@@ -108,7 +129,16 @@ const Home = () => {
                       <p className="cake-desc">Decadent 70% dark single-origin chocolate with rich chocolate crumbs.</p>
                       <div className="cake-footer">
                           <span className="cake-price">$50.00</span>
-                          <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                          <button
+                              className="btn-add-cart btn-add-to-cart"
+                              aria-label="Add to cart"
+                              onClick={() => addToCart({
+                                id: 'dark-chocolate-truffle',
+                                name: 'Dark Chocolate Truffle',
+                                price: 50.0,
+                                img: '/images/5.jpg',
+                              })}
+                          >
                               <Plus />
                           </button>
                       </div>

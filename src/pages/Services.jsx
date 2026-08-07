@@ -1,7 +1,10 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
+import { useCart } from '../context/CartContext';
 
 const Services = () => {
+  const { addToCart } = useCart();
+
   return (
     <main>
         {/* Header spacing */}
@@ -35,7 +38,16 @@ const Services = () => {
                         <p className="cake-desc">Velvety white chocolate mousse with wild strawberry jam fillings.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$45.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'white-chocolate-strawberry',
+                                  name: 'White Chocolate Strawberry',
+                                  price: 45.0,
+                                  img: '/images/2.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -52,7 +64,16 @@ const Services = () => {
                         <p className="cake-desc">Delicate layers of Uji matcha sponge and creamy Sicilian pistachio paste.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$52.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'pistachio-matcha-mousse',
+                                  name: 'Pistachio Matcha Mousse',
+                                  price: 52.0,
+                                  img: '/images/11.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -71,7 +92,16 @@ const Services = () => {
                             sauce.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$42.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'vanilla-salted-caramel',
+                                  name: 'Vanilla Salted Caramel',
+                                  price: 42.0,
+                                  img: '/images/4.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -88,7 +118,16 @@ const Services = () => {
                         <p className="cake-desc">Decadent 70% dark single-origin chocolate with rich chocolate crumbs.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$50.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'dark-chocolate-truffle',
+                                  name: 'Dark Chocolate Truffle',
+                                  price: 50.0,
+                                  img: '/images/5.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -105,7 +144,16 @@ const Services = () => {
                         <p className="cake-desc">Zesty fresh lemon curd combined with sweet organic local blueberries.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$44.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'lemon-blueberry-sponge',
+                                  name: 'Lemon Blueberry Sponge',
+                                  price: 44.0,
+                                  img: '/images/6.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -122,7 +170,16 @@ const Services = () => {
                         <p className="cake-desc">Soft, light cocoa sponge base layered with luxury cream cheese frosting.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$46.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'classic-red-velvet',
+                                  name: 'Classic Red Velvet',
+                                  price: 46.0,
+                                  img: '/images/7.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -139,7 +196,16 @@ const Services = () => {
                         <p className="cake-desc">Toasted coconut flakes wrapping a light mango jelly and cream filling.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$49.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'coconut-mango-delight',
+                                  name: 'Coconut Mango Delight',
+                                  price: 49.0,
+                                  img: '/images/8.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -156,7 +222,16 @@ const Services = () => {
                         <p className="cake-desc">Crunchy praline layers with chocolate hazelnut cream and crispy wafer.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$54.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'roasted-hazelnut-praline',
+                                  name: 'Roasted Hazelnut Praline',
+                                  price: 54.0,
+                                  img: '/images/9.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>
@@ -173,7 +248,16 @@ const Services = () => {
                         <p className="cake-desc">Traditionally spiced moist sponge with premium walnuts and vanilla glaze.</p>
                         <div className="cake-footer">
                             <span className="cake-price">$40.00</span>
-                            <button className="btn-add-cart btn-add-to-cart" aria-label="Add to cart">
+                            <button
+                                className="btn-add-cart btn-add-to-cart"
+                                aria-label="Add to cart"
+                                onClick={() => addToCart({
+                                  id: 'spiced-carrot-walnut',
+                                  name: 'Spiced Carrot & Walnut',
+                                  price: 40.0,
+                                  img: '/images/10.jpg',
+                                })}
+                            >
                                 <Plus />
                             </button>
                         </div>

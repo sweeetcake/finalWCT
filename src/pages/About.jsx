@@ -12,7 +12,7 @@ const About = () => {
             <div className="customizer-container">
                 <div className="customizer-visual" style={{ height: '480px' }}>
                     <div className="dynamic-cake-visual">
-                        <img src="/images/7.jpg" alt="Our Sweetcake Baker" />
+                        <img src={`${import.meta.env.BASE_URL}images/7.jpg`} alt="Our Sweetcake Baker" />
                     </div>
                 </div>
                 <div>
